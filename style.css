@@ -1,0 +1,100 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', 'Verdana', sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  overflow-x: hidden; /* prevent any horizontal scroll */
+  cursor: pointer;
+}
+
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-bottom: 2px solid rgba(0,255,255,0.2);
+  background: #162447;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 4px 20px rgba(0,255,255,0.1);
+  width: 100%; /* make sure navbar fits screen */
+}
+
+/* Logo */
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+}
+
+/* Nav links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  flex-wrap: nowrap; /* do not wrap by default */
+  justify-content: flex-end;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #00ffff;
+  font-size: 18px;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 5px;
+  text-shadow: 0 0 3px #00ffff;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+/* Hover/focus effect */
+.nav-links a.hovered,
+.nav-links a:hover,
+.nav-links a:focus {
+  background: linear-gradient(90deg, #00ffff, #8aff00, #ff6eff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: techStudentGlow 3s linear infinite;
+}
+
+@keyframes techStudentGlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ---------- Responsive Design for Mobile ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px 15px; /* smaller side padding */
+  }
+
+  .logo {
+    font-size: 34px;
+    margin-bottom: 15px;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 15px;
+    justify-content: center;
+    overflow-x: hidden; /* remove horizontal scroll */
+    flex-wrap: wrap; /* allow wrapping if needed */
+  }
+
+  .nav-links a {
+    font-size: 22px;
+    padding: 12px 15px;
+  }
+}
